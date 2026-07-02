@@ -395,6 +395,36 @@ export const ARTICLES: ArticleMeta[] = [
     readingMinutes: 7,
   },
   {
+    slug: "cat-dental-disease",
+    title: "貓咪牙齒疾病完整指南：口臭、牙結石與口炎的預防與治療",
+    description:
+      "超過 70% 的三歲以上貓咪有牙周疾病。整理貓咪最常見的口腔問題、居家檢查 4 步驟、刷牙技巧與定期洗牙時機。",
+    category: "health",
+    keywords: ["貓牙齒", "貓口臭", "貓牙結石", "貓口炎", "貓洗牙", "貓牙周病"],
+    publishedAt: "2026-07-03",
+    readingMinutes: 8,
+  },
+  {
+    slug: "dog-arthritis-care",
+    title: "狗狗關節炎照護指南：從早期警訊到居家管理",
+    description:
+      "關節炎不是老狗專利。整理 7 個早期警訊、3 大關節炎類型、居家管理 5 步驟與體重控制策略。",
+    category: "health",
+    keywords: ["狗關節炎", "狗關節", "老狗關節", "狗退化性關節炎", "狗保健", "關節保健"],
+    publishedAt: "2026-07-03",
+    readingMinutes: 9,
+  },
+  {
+    slug: "pet-emergency-first-aid",
+    title: "寵物居家急救指南：6 種常見緊急狀況處理",
+    description:
+      "中暑、誤食、車禍、癲癇、燒燙傷與出血——整理 6 種寵物緊急狀況的當下處理步驟與絕對不要做的事。",
+    category: "beginner",
+    keywords: ["寵物急救", "狗中暑", "狗誤食", "寵物急救包", "狗車禍", "寵物緊急"],
+    publishedAt: "2026-07-03",
+    readingMinutes: 10,
+  },
+  {
     slug: "dog-safe-vegetables",
     title: "狗狗可以吃什麼蔬菜？安全與危險蔬菜完整清單",
     description:
@@ -413,6 +443,36 @@ export const ARTICLES: ArticleMeta[] = [
     keywords: ["貓剃毛", "貓夏天剃毛", "貓咪消暑", "貓剃毛風險", "貓咪散熱", "貓中暑"],
     publishedAt: "2026-06-29",
     readingMinutes: 7,
+  },
+  {
+    slug: "common-pet-diseases",
+    title: "狗貓常見疾病完整指南：症狀、預防與就醫時機",
+    description:
+      "從狗貓最常見的十大疾病出發，整理核心症狀、居家初步判斷、預防方法與獸醫就醫建議——涵蓋皮膚、腸胃、泌尿道、呼吸道與慢性病。",
+    category: "health",
+    keywords: ["狗常見疾病", "貓常見疾病", "寵物疾病", "狗生病症狀", "貓生病症狀", "寵物預防", "寵物就醫"],
+    publishedAt: "2026-07-10",
+    readingMinutes: 12,
+  },
+  {
+    slug: "pet-nutrition-complete-guide",
+    title: "寵物營養學入門：狗貓每日所需營養素完整解析",
+    description:
+      "蛋白質、脂肪、碳水化合物、維生素與礦物質——狗貓需要的營養素有什麼不同？從AAFCO與WSAVA標準出發，解讀飼料成分表、自製飲食均衡原則與生命階段營養需求。",
+    category: "food",
+    keywords: ["寵物營養", "狗貓營養", "寵物飼料成分", "AAFCO", "WSAVA", "寵物飲食", "自製寵物食"],
+    publishedAt: "2026-07-10",
+    readingMinutes: 11,
+  },
+  {
+    slug: "senior-pet-care-complete",
+    title: "老年寵物全方位照護：7歲以上狗貓的健康管理指南",
+    description:
+      "狗貓老化速度不同，但照護邏輯相通。從7歲起的健檢規劃、體重與肌肉監測、飲食調整、慢性病共管到生活品質評估——不分狗貓都能用。",
+    category: "health",
+    keywords: ["老年寵物", "老狗照護", "老貓照護", "寵物老化", "高齡寵物健檢", "老狗老貓", "寵物安寧照護"],
+    publishedAt: "2026-07-10",
+    readingMinutes: 10,
   },
 ];
 

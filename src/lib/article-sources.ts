@@ -660,6 +660,57 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
       url: "https://vcahospitals.com/know-your-pet/crate-training-your-dog---an-overview",
     },
   ],
+  "common-pet-diseases": [
+    {
+      title: "Common Diseases in Dogs and Cats",
+      publisher: "Merck Veterinary Manual",
+      url: "https://www.merckvetmanual.com/dog-owners/management-of-dogs/routine-veterinary-care",
+    },
+    {
+      title: "AAHA Canine Life Stage Guidelines",
+      publisher: "American Animal Hospital Association",
+      url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/canine-life-stage-2019/2019-aaha-canine-life-stage-guidelines-final.pdf",
+    },
+    {
+      title: "2021 AAHA/AAFP Feline Life Stage Guidelines",
+      publisher: "AAHA / AAFP",
+      url: "https://catvets.com/resource/aaha-aafp-feline-life-stage-guidelines/",
+    },
+  ],
+  "pet-nutrition-complete-guide": [
+    {
+      title: "Global Nutrition Guidelines",
+      publisher: "WSAVA",
+      url: "https://wsava.org/global-guidelines/global-nutrition-guidelines/",
+    },
+    {
+      title: "Understanding Pet Food Labels",
+      publisher: "U.S. Food and Drug Administration",
+      url: "https://www.fda.gov/animal-veterinary/animal-health-literacy/understanding-pet-food",
+    },
+    {
+      title: "Feeding Your Cat",
+      publisher: "Cornell Feline Health Center",
+      url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat",
+    },
+  ],
+  "senior-pet-care-complete": [
+    {
+      title: "2023 AAHA Senior Care Guidelines for Dogs and Cats",
+      publisher: "American Animal Hospital Association",
+      url: "https://www.aaha.org/wp-content/uploads/2022/12/2023-aaha-senior-care-guidelines-for-dogs-and-cats.pdf",
+    },
+    {
+      title: "2021 AAHA/AAFP Feline Life Stage Guidelines",
+      publisher: "AAHA / AAFP",
+      url: "https://catvets.com/resource/aaha-aafp-feline-life-stage-guidelines/",
+    },
+    {
+      title: "2019 AAHA Canine Life Stage Guidelines",
+      publisher: "American Animal Hospital Association",
+      url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/canine-life-stage-2019/2019-aaha-canine-life-stage-guidelines-final.pdf",
+    },
+  ],
 };
 
 export function getArticleSources(slug: string): ArticleSource[] {
