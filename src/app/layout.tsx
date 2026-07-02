@@ -107,7 +107,7 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        {shouldRenderAds() && (
+        {true && (
           <Script
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
