@@ -3,6 +3,9 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Card } from "@/components/ui/Card";
 import { buildPageMetadata } from "@/lib/seo";
 
+const ISSUE_URL =
+  "https://github.com/Sterio068/pet-care-platform/issues/new?title=%E3%80%90%E6%AF%9B%E5%AD%A9%E7%85%A7%E8%AD%B7%E7%AB%99%E5%9B%9E%E5%A0%B1%E3%80%91";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "聯絡我們 — 內容建議、錯誤回報與合作洽詢",
   description:
@@ -21,30 +24,34 @@ export default function ContactPage() {
           聯絡我們
         </h1>
         <p className="text-ink-500 leading-relaxed">
-          發現文章錯誤、想補充來源，或有合作與網站問題，都可以寄信給我們。
+          發現文章錯誤、想補充來源，或有合作與網站問題，都可以透過下方的回報表單告訴我們。
         </p>
       </header>
 
       <div className="space-y-6">
         <Card padding="lg">
-          <h2 className="text-xl font-bold text-ink-900 mb-3">Email</h2>
+          <h2 className="text-xl font-bold text-ink-900 mb-3">回報表單</h2>
           <p className="text-ink-700 leading-relaxed mb-3">
-            請寄到{" "}
             <a
-              href="mailto:sterio068@gmail.com"
+              href={ISSUE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold text-brand-600 hover:underline"
             >
-              sterio068@gmail.com
+              開啟回報表單（GitHub Issues）
             </a>
           </p>
+          <p className="text-sm text-ink-500 leading-relaxed mb-3">
+            回報內容會公開顯示，請不要填寫電話、地址等個人資料。需要 GitHub 帳號才能送出。
+          </p>
           <p className="text-sm text-ink-500 leading-relaxed">
-            來信請盡量附上相關頁面網址、你看到的問題、可查證來源或截圖。若是毛孩緊急健康狀況，請直接聯絡附近動物醫院，本站無法提供即時診斷。
+            回報請盡量附上相關頁面網址、你看到的問題、可查證來源或截圖。若是毛孩緊急健康狀況，請直接聯絡附近動物醫院，本站無法提供即時診斷。
           </p>
         </Card>
 
         <Card padding="lg">
           <h2 className="text-xl font-bold text-ink-900 mb-3">
-            適合來信的主題
+            適合回報的主題
           </h2>
           <ul className="list-disc pl-5 space-y-2 text-ink-700 leading-relaxed">
             <li>文章內容錯誤、過時或表述不清。</li>
@@ -74,13 +81,13 @@ export default function ContactPage() {
             回覆時間
           </h2>
           <p className="text-ink-700 leading-relaxed">
-            我們會優先處理會影響飼主判斷的健康、法規與安全內容。一般來信會視內容量與查證需求回覆；若是緊急醫療問題，請不要等待本站回信。
+            我們會優先處理會影響飼主判斷的健康、法規與安全內容。一般回報會視內容量與查證需求回覆；若是緊急醫療問題，請不要等待本站回覆。
           </p>
         </Card>
 
         <Card padding="lg">
           <h2 className="text-xl font-bold text-ink-900 mb-3">
-            我們無法透過 Email 處理的事項
+            我們無法透過網站回報處理的事項
           </h2>
           <p className="text-ink-700 leading-relaxed">
             本站不能提供個案診斷、處方、急救指令或替代獸醫看診的建議。若毛孩出現呼吸困難、抽搐、疑似中毒、持續嘔吐腹瀉、出血、嚴重疼痛或精神明顯變差，請立即聯絡動物醫院或急診。

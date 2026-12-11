@@ -121,7 +121,6 @@ export default function AboutPage() {
             發現文章錯誤、有內容建議、或想合作？歡迎透過以下方式聯絡：
           </p>
           <ul className="space-y-2 text-ink-700">
-            <li>📧 Email: <a href="mailto:sterio068@gmail.com" className="text-brand-500 hover:underline">sterio068@gmail.com</a></li>
             <li>
               <Link href="/contact" className="text-brand-500 hover:underline">
                 聯絡頁與回報說明
