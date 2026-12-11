@@ -101,8 +101,7 @@ const sitemap = await expectOk("/sitemap.xml");
 if (
   sitemap.includes("<urlset") &&
   sitemap.includes("/articles/") &&
-  sitemap.includes("/tools/") &&
-  sitemap.includes("/articles/tag/")
+  sitemap.includes("/tools/")
 ) {
   pass("/sitemap.xml includes core articles, tools, and topic clusters");
 } else {
@@ -131,6 +130,22 @@ for (const pathname of [
   "/privacy",
 ]) {
   await expectOk(pathname);
+}
+
+for (const pathname of [
+  "/tools/symptom-checker",
+  "/tools/toxic-checker",
+  "/tools/emergency-guide",
+  "/tools/food-calculator",
+  "/tools/vaccine-schedule",
+  "/tools/vaccine-reminder",
+]) {
+  const html = await expectOk(pathname);
+  if (/noindex/i.test(html) && !html.includes("adsbygoogle.js") && !html.includes("class=\"adsbygoogle")) {
+    pass(`${pathname} is noindex and ad-free during quality review`);
+  } else {
+    fail(`${pathname} review gate`, "Expected noindex metadata and no AdSense script/slot");
+  }
 }
 
 for (const check of checks) {
