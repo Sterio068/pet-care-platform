@@ -18,12 +18,9 @@ export function Footer() {
             <h3 className="font-semibold mb-3 text-cream-100">工具</h3>
             <ul className="columns-2 gap-x-6 space-y-2 text-sm text-cream-300">
               <li><Link href="/tools/pet-age" className="hover:text-cream-100">年齡換算</Link></li>
-              <li><Link href="/tools/pet-age" className="hover:text-cream-100">年齡換算</Link></li>
               <li><Link href="/tools/weight-tracker" className="hover:text-cream-100">體重追蹤</Link></li>
               <li><Link href="/tools/vet-prep" className="hover:text-cream-100">就醫準備</Link></li>
               <li><Link href="/tools/cost-calculator" className="hover:text-cream-100">養寵花費</Link></li>
-              <li><Link href="/tools/weight-tracker" className="hover:text-cream-100">體重追蹤</Link></li>
-              <li><Link href="/tools/cost-calculator" className="hover:text-cream-100">花費計算</Link></li>
               <li><Link href="/tools/breed-match" className="hover:text-cream-100">品種配對</Link></li>
               <li><Link href="/tools/breed-compare" className="hover:text-cream-100">品種比較</Link></li>
               <li><Link href="/tools/name-generator" className="hover:text-cream-100">寵物取名</Link></li>

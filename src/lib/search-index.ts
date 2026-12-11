@@ -1,3 +1,4 @@
+import { isIndexablePath } from "@/lib/content-policy";
 import { getAllArticles, CATEGORY_LABELS } from "@/lib/articles";
 
 export interface SearchItem {
@@ -163,7 +164,9 @@ export function getSearchIndex(): SearchItem[] {
 
   const breeds: SearchItem[] = [];
 
-  return [...TOOLS, ...articles, ...breeds, ...PAGES];
+  const tools = TOOLS.filter((tool) => isIndexablePath(tool.href));
+
+  return [...tools, ...articles, ...breeds, ...PAGES];
 }
 
 export function searchItems(query: string, items: SearchItem[]): SearchItem[] {
