@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { buildPageMetadata } from "@/lib/seo";
-import { getToolsByGroup, TOOL_GROUPS, TOOLS } from "@/lib/tool-catalog";
+import { getIndexableTools, getToolsByGroup, TOOL_GROUPS } from "@/lib/tool-catalog";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "毛孩工具總覽 — 寵物健康實用工具合集",
@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ToolsIndexPage() {
+  const tools = getIndexableTools();
   return (
     <div className="bg-cream-100">
       <section className="border-b border-cream-300 bg-cream-50">
@@ -26,7 +27,7 @@ export default function ToolsIndexPage() {
               不確定下一步時，先用工具把問題變清楚。
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 md:text-lg">
-              {TOOLS.length} 個工具依照照護情境分組：急症判斷、日常計算、長期準備與快速查詢。所有工具免費使用，不需註冊。
+              {tools.length} 個工具依照照護情境分組：日常計算、長期準備與快速查詢。所有工具免費使用，不需註冊。
             </p>
           </div>
           <div className="rounded-[20px] border border-brand-200 bg-brand-50 p-5">

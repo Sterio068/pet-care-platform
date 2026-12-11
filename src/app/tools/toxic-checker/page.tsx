@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["狗可以吃", "貓可以吃", "寵物毒物", "狗中毒", "貓中毒", "狗可以吃葡萄嗎", "狗可以吃巧克力嗎"],
   path: PAGE_PATH,
 });
+metadata.robots = { index: false, follow: true };
 
 export default function ToxicCheckerPage() {
   const breadcrumb = breadcrumbListSchema([

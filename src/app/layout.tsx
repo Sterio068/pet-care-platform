@@ -8,8 +8,9 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { WebVitalsReporter } from "@/components/analytics/WebVitalsReporter";
+import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
-import { ADSENSE_ACCOUNT_ID, ADSENSE_ID, shouldRenderAds } from "@/lib/ads";
+import { ADSENSE_ACCOUNT_ID } from "@/lib/ads";
 import "./globals.css";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     "養狗",
     "養貓",
   ],
-  authors: [{ name: "毛孩照護站" }],
+  authors: [{ name: "SterioCheng", url: `${SITE_URL}/about` }],
   openGraph: {
     type: "website",
     locale: "zh_TW",
@@ -107,14 +108,7 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        {true && (
-          <Script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
+        <AdSenseLoader />
         <Suspense fallback={null}>
           <SiteAnalytics />
         </Suspense>

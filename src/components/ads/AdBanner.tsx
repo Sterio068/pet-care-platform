@@ -1,4 +1,8 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { ADSENSE_ID, shouldRenderAds } from "@/lib/ads";
+import { isMonetizablePath } from "@/lib/content-policy";
 
 interface AdBannerProps {
   slot?: string;
@@ -16,7 +20,8 @@ export function AdBanner({
   format = "auto",
   className = "",
 }: AdBannerProps) {
-  if (!slot || !shouldRenderAds(slot)) {
+  const pathname = usePathname();
+  if (!isMonetizablePath(pathname) || !slot || !shouldRenderAds(slot)) {
     return null;
   }
 

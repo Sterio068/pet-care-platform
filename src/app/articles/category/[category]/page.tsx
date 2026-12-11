@@ -66,12 +66,15 @@ export async function generateMetadata({
   const { category } = await params;
   if (!CATEGORIES.includes(category as ArticleCategory)) return {};
   const seo = CATEGORY_SEO[category as ArticleCategory];
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
     path: `/articles/category/${category}`,
   });
+  return ["health", "food"].includes(category)
+    ? { ...metadata, robots: { index: false, follow: true } }
+    : metadata;
 }
 
 function formatDate(iso: string) {

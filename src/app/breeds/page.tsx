@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { BreedCover } from "@/components/ui/CoverImage";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
@@ -51,15 +50,13 @@ export default function BreedsIndexPage() {
         <div className="flex flex-wrap gap-2 justify-center mb-4">
           <span className="text-xs text-ink-500 self-center mr-1">依需求找品種：</span>
           {BREED_TRAITS.map((t) => (
-            <Link
+            <span
               key={t.slug}
-              href={`/breeds/trait/${t.slug}`}
-              prefetch={false}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-card)] border border-cream-300 text-ink-700 text-xs font-semibold hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600 transition-colors"
             >
               <span>{t.emoji}</span>
               <span>{t.label}</span>
-            </Link>
+            </span>
           ))}
         </div>
 
@@ -101,10 +98,8 @@ export default function BreedsIndexPage() {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {group.map((b) => (
-                  <Link
+                  <div
                     key={b.slug}
-                    href={`/breeds/${b.slug}`}
-                    prefetch={false}
                     className="group"
                   >
                     <Card padding="sm" className="h-full group-hover:shadow-[0_8px_24px_rgba(42,31,26,0.12)] transition-shadow overflow-hidden p-0">
@@ -133,7 +128,7 @@ export default function BreedsIndexPage() {
                         </p>
                       </div>
                     </Card>
-                  </Link>
+                  </div>
                 ))}
               </div>
             </div>
@@ -151,10 +146,8 @@ export default function BreedsIndexPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {cats.map((b) => (
-            <Link
+            <div
               key={b.slug}
-              href={`/breeds/${b.slug}`}
-              prefetch={false}
               className="group"
             >
               <Card padding="sm" className="h-full group-hover:shadow-[0_8px_24px_rgba(42,31,26,0.12)] transition-shadow overflow-hidden p-0">
@@ -177,7 +170,7 @@ export default function BreedsIndexPage() {
                 </p>
                 </div>
               </Card>
-            </Link>
+            </div>
           ))}
         </div>
       </section>

@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["狗飼料量", "貓一天吃多少", "寵物熱量", "狗狗體重", "貓咪餵食", "寵物肥胖"],
   path: PAGE_PATH,
 });
+metadata.robots = { index: false, follow: true };
 
 export default function FoodCalculatorPage() {
   const breadcrumb = breadcrumbListSchema([

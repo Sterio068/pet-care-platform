@@ -1,3 +1,5 @@
+import { isIndexablePath } from "@/lib/content-policy";
+
 export type ToolGroupId = "triage" | "routine" | "planning" | "reference";
 
 export interface ToolCatalogItem {
@@ -183,13 +185,17 @@ export const TOOLS: ToolCatalogItem[] = [
 ];
 
 export function getFeaturedTools() {
-  return TOOLS.filter((tool) => tool.featured);
+  return TOOLS.filter((tool) => tool.featured && isIndexablePath(tool.href));
 }
 
 export function getToolsByGroup(groupId: ToolGroupId) {
-  return TOOLS.filter((tool) => tool.group === groupId);
+  return TOOLS.filter((tool) => tool.group === groupId && isIndexablePath(tool.href));
 }
 
 export function getIntentTools() {
-  return TOOLS.filter((tool) => tool.intent).slice(0, 6);
+  return TOOLS.filter((tool) => tool.intent && isIndexablePath(tool.href)).slice(0, 6);
+}
+
+export function getIndexableTools() {
+  return TOOLS.filter((tool) => isIndexablePath(tool.href));
 }

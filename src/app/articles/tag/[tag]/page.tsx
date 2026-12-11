@@ -33,12 +33,13 @@ export async function generateMetadata({
   const def = getTagBySlug(tag);
   if (!def) return {};
   const articles = getArticlesByTagSlug(tag);
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: `${def.label} — 相關照護文章與知識`,
     description: `${def.description}目前收錄 ${articles.length} 篇相關文章。`,
     keywords: [def.label, ...def.match.slice(0, 5)],
     path: `/articles/tag/${def.slug}`,
   });
+  return { ...metadata, robots: { index: false, follow: true } };
 }
 
 function formatDate(iso: string) {

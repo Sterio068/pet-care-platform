@@ -23,12 +23,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const def = getTraitBySlug(trait);
   if (!def) return {};
   const breeds = getBreedsByTrait(trait);
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: `${def.label}品種推薦 — ${breeds.length} 種狗貓整理`,
     description: def.seoDescription,
     keywords: def.keywords,
     path: `/breeds/trait/${def.slug}`,
   });
+  return { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function BreedTraitPage({ params }: { params: Params }) {

@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["狗疫苗時間", "貓疫苗", "寵物預防針", "幼犬疫苗", "幼貓疫苗", "五合一", "八合一"],
   path: PAGE_PATH,
 });
+metadata.robots = { index: false, follow: true };
 
 export default function VaccineSchedulePage() {
   const breadcrumb = breadcrumbListSchema([

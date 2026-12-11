@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["寵物急救", "狗中毒怎麼辦", "貓急救", "寵物中暑急救", "狗噎到", "貓尿不出來"],
   path: PAGE_PATH,
 });
+metadata.robots = { index: false, follow: true };
 
 export default function EmergencyGuidePage() {
   const breadcrumb = breadcrumbListSchema([

@@ -5,18 +5,14 @@ import { ArticleCover } from "@/components/ui/CoverImage";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import {
   getAllArticles,
-  getAllTags,
   CATEGORY_LABELS,
   CATEGORY_COLORS,
 } from "@/lib/articles";
 import type { ArticleCategory } from "@/types";
 import { buildPageMetadata } from "@/lib/seo";
-import { getAllTopicClusters } from "@/lib/topic-clusters";
 
 const CATEGORIES: ArticleCategory[] = [
   "beginner",
-  "health",
-  "food",
   "behavior",
   "grooming",
 ];
@@ -24,7 +20,7 @@ const CATEGORIES: ArticleCategory[] = [
 export const metadata: Metadata = buildPageMetadata({
   title: "毛孩照護知識 — 狗貓飼養與健康文章",
   description:
-    "毛孩照護站的部落格文章，包含幼犬幼貓照護、飲食、健康、行為、美容等完整實用知識，由獸醫專業審核。",
+    "毛孩照護站的部落格文章，包含幼犬幼貓照護、飲食、健康、行為、美容等實用知識，由 SterioCheng 維護整理，未經獸醫專業審閱。",
   keywords: ["狗貓飼養", "寵物文章", "毛孩知識", "幼犬照顧", "幼貓照顧"],
   path: "/articles",
 });
@@ -36,8 +32,8 @@ function formatDate(iso: string) {
 
 export default function ArticlesListPage() {
   const articles = getAllArticles();
-  const tags = getAllTags();
-  const clusters = getAllTopicClusters();
+  const tags: Array<{ slug: string; label: string; count: number }> = [];
+  const clusters: Array<{ slug: string; label: string; count: number; hubTitle: string; intent: string }> = [];
   return (
     <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-10 md:py-16">
       <Breadcrumb items={[{ label: "首頁", href: "/" }, { label: "文章" }]} />

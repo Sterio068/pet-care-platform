@@ -34,6 +34,7 @@ export interface SymptomResult {
 }
 
 export type ArticleCategory = "health" | "food" | "behavior" | "grooming" | "beginner";
+export type ContentStatus = "indexable" | "improve";
 
 export interface BreedProfile {
   slug: string;
@@ -69,4 +70,5 @@ export interface ArticleMeta {
   updatedAt?: string;
   readingMinutes: number;
   cover?: string;
+  contentStatus?: ContentStatus;
 }

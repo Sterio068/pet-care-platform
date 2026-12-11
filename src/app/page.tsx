@@ -13,24 +13,24 @@ import { getFeaturedTools, getIntentTools, TOOLS } from "@/lib/tool-catalog";
 import { getAllTopicClusters } from "@/lib/topic-clusters";
 
 const POPULAR_TOPICS = [
-  { label: "狗狗可以吃什麼水果", href: "/articles/dog-safe-fruits" },
-  { label: "貓咪嘔吐原因", href: "/articles/cat-vomiting-reasons" },
   { label: "幼犬第一年照顧", href: "/articles/puppy-first-year" },
   { label: "新手養貓", href: "/articles/new-cat-owner-first-month" },
-  { label: "狗飼料怎麼選", href: "/articles/dog-food-brand-comparison" },
-  { label: "狗狗中暑急救", href: "/articles/dog-heatstroke-prevention" },
+  { label: "狗狗吠叫訓練", href: "/articles/dog-barking-training" },
+  { label: "狗狗剪指甲", href: "/articles/dog-nail-trimming" },
+  { label: "貓砂怎麼選", href: "/articles/cat-litter-comparison" },
+  { label: "狗狗洗澡指南", href: "/articles/dog-bathing-guide" },
 ];
 
 const CARE_STEPS = [
   {
     label: "先判斷",
     title: "急不急，需不需要就醫",
-    href: "/tools/symptom-checker",
+    href: "/tools/vet-prep",
   },
   {
     label: "再計算",
     title: "年齡、熱量、體重與疫苗",
-    href: "/tools/food-calculator",
+    href: "/tools/pet-age",
   },
   {
     label: "慢慢查",
@@ -47,10 +47,10 @@ function formatDate(iso: string) {
 export default function HomePage() {
   const latestArticles = getAllArticles().slice(0, 4);
   const [leadArticle, ...secondaryArticles] = latestArticles;
-  const popularBreeds = getAllBreeds().slice(0, 6);
+  const popularBreeds = getAllBreeds().slice(0, 0);
   const featuredTools = getFeaturedTools();
   const intentTools = getIntentTools();
-  const clusters = getAllTopicClusters().slice(0, 4);
+  const clusters = getAllTopicClusters().slice(0, 0);
 
   return (
     <>
@@ -69,10 +69,10 @@ export default function HomePage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/tools/symptom-checker"
+                href="/tools/vet-prep"
                 className="inline-flex items-center gap-2 rounded-[14px] bg-brand-500 px-6 py-3.5 font-bold text-cream-50 shadow-[0_8px_24px_rgba(230,81,29,0.18)] transition-colors hover:bg-brand-600"
               >
-                先做症狀檢查
+                先整理就醫資訊
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
@@ -303,7 +303,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
+      {popularBreeds.length > 0 && <section className="py-12 md:py-16">
         <div className="container-page">
           <SectionHeader
             eyebrow="BREEDS"
@@ -337,7 +337,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="py-8 md:py-12">
         <div className="container-page">

@@ -44,7 +44,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const breed = getBreedBySlug(slug);
   if (!breed) return {};
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: `${breed.name} (${breed.nameEn}) — 個性、體型、照護完整介紹`,
     description: breed.summary,
     keywords: [breed.name, breed.nameEn, `${breed.name}個性`, `${breed.name}照顧`, `${breed.name}疾病`],
@@ -53,6 +53,7 @@ export async function generateMetadata({
     imageAlt: `${breed.name} ${breed.nameEn}`,
     type: "article",
   });
+  return { ...metadata, robots: { index: false, follow: true } };
 }
 
 // 根據品種資料自動產生可見 FAQ 區塊。

@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
-import { getAllArticles, getArticleBySlug, CATEGORY_LABELS } from "@/lib/articles";
+import { ARTICLES, getArticleBySlug, CATEGORY_LABELS } from "@/lib/articles";
 
 export const alt = "毛孩照護站文章封面";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export async function generateStaticParams() {
-  return getAllArticles().map((a) => ({ slug: a.slug }));
+  return ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
