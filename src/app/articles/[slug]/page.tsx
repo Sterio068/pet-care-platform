@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
-  getAllArticles,
+  ARTICLES,
   getArticleBySlug,
   getArticleNeighbors,
   getTagsForArticle,
   CATEGORY_LABELS,
   CATEGORY_COLORS,
 } from "@/lib/articles";
+import { isIndexableArticle } from "@/lib/content-policy";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { ArticleNav } from "@/components/articles/ArticleNav";
@@ -25,7 +26,7 @@ import { getArticleSources } from "@/lib/article-sources";
 import { getTopicCluster } from "@/lib/topic-clusters";
 
 export function generateStaticParams() {
-  return getAllArticles().map((a) => ({ slug: a.slug }));
+  return ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
 export const dynamicParams = false;
@@ -41,7 +42,7 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return {};
   const modifiedAt = article.updatedAt ?? article.publishedAt;
-  return buildPageMetadata({
+  const pageMetadata = buildPageMetadata({
     title: article.title,
     description: article.description,
     keywords: article.keywords,
@@ -51,6 +52,9 @@ export async function generateMetadata({
     modifiedTime: modifiedAt,
     imageAlt: article.title,
   });
+  return isIndexableArticle(article)
+    ? pageMetadata
+    : { ...pageMetadata, robots: { index: false, follow: true } };
 }
 
 function formatDate(iso: string) {
@@ -73,7 +77,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
     );
   const { prev: prevArticle, next: nextArticle } = getArticleNeighbors(article.slug);
   const toolSuggestions = getToolSuggestionsForCategory(article.category);
-  const sources = getArticleSources(article.slug);
+  const sources = getArticleSources(article.category, article.slug);
   const modifiedAt = article.updatedAt ?? article.publishedAt;
   const articleUrl = `${SITE_URL}/articles/${article.slug}`;
   const articleImage = `${articleUrl}/opengraph-image`;
@@ -104,16 +108,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
         url: `${SITE_URL}/icon`,
       },
     },
-    author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    editor: {
-      "@type": "Organization",
-      name: `${SITE_NAME}編輯部`,
-      url: `${SITE_URL}/editorial-policy`,
-    },
+    author: { "@type": "Person", name: "SterioCheng", url: `${SITE_URL}/about` },
+    editor: { "@type": "Person", name: "SterioCheng", url: `${SITE_URL}/editorial-policy` },
   };
 
   const breadcrumbSchema = breadcrumbListSchema([
@@ -169,7 +165,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 {article.description}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-ink-500">
-                <span>作者：毛孩照護站編輯部</span>
+                <span>維護與編輯：SterioCheng</span>
                 <span aria-hidden="true">·</span>
                 <span>資料校對：公開獸醫與官方資料</span>
                 <span aria-hidden="true">·</span>
@@ -192,7 +188,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
             <VetSignalPanel category={article.category} />
 
-            <AdBanner slot="article-mid" format="auto" className="my-6" />
+            {isIndexableArticle(article) && <AdBanner slot="article-mid" format="auto" className="my-6" />}
 
             {toolSuggestions.length > 0 && (
               <section className="my-8 p-5 rounded-2xl bg-gradient-to-br from-brand-50 to-cream-100 border border-brand-100">
@@ -215,7 +211,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
               </section>
             )}
 
-            <AdBanner slot="article-bottom" format="horizontal" />
+            {isIndexableArticle(article) && <AdBanner slot="article-bottom" format="horizontal" />}
 
             {articleTopicClusters.length > 0 && (
               <section className="mt-10 rounded-lg border border-cream-300 bg-[var(--surface-card)] p-5">
@@ -280,7 +276,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   資料來源與校對說明
                 </h2>
                 <p className="text-sm text-ink-700 leading-relaxed mb-3">
-                  本文由毛孩照護站編輯部整理，優先參考獸醫學組織、動物醫院教學資源、政府或學術資料。內容會轉成台灣飼主容易操作的判斷方式，不作為診斷或處方。
+                  本文由 SterioCheng 維護整理，優先參考獸醫學組織、動物醫院教學資源、政府或學術資料。內容會轉成台灣飼主容易操作的判斷方式，不作為診斷或處方。
                 </p>
                 <ul className="space-y-2">
                   {sources.map((source) => (
@@ -357,7 +353,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
           <aside className="hidden lg:block pt-[4.5rem]">
             <TableOfContents />
-            <div className="mt-8"><AdBanner slot="sidebar" format="square" /></div>
+              {isIndexableArticle(article) && <div className="mt-8"><AdBanner slot="sidebar" format="square" /></div>}
           </aside>
         </div>
       </div>

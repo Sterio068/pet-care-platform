@@ -1,5 +1,5 @@
+import { isIndexablePath } from "@/lib/content-policy";
 import { getAllArticles, CATEGORY_LABELS } from "@/lib/articles";
-import { getAllBreeds } from "@/data/breeds";
 
 export interface SearchItem {
   type: "article" | "breed" | "tool" | "page";
@@ -162,16 +162,11 @@ export function getSearchIndex(): SearchItem[] {
     keywords: a.keywords,
   }));
 
-  const breeds: SearchItem[] = getAllBreeds().map((b) => ({
-    type: "breed",
-    typeLabel: "品種",
-    title: b.name,
-    description: b.summary,
-    href: `/breeds/${b.slug}`,
-    keywords: [b.name, b.nameEn, ...b.personality],
-  }));
+  const breeds: SearchItem[] = [];
 
-  return [...TOOLS, ...articles, ...breeds, ...PAGES];
+  const tools = TOOLS.filter((tool) => isIndexablePath(tool.href));
+
+  return [...tools, ...articles, ...breeds, ...PAGES];
 }
 
 export function searchItems(query: string, items: SearchItem[]): SearchItem[] {

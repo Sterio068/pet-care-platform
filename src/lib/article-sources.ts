@@ -1,3 +1,5 @@
+import type { ArticleCategory } from "@/types";
+
 export interface ArticleSource {
   title: string;
   publisher: string;
@@ -5,6 +7,18 @@ export interface ArticleSource {
 }
 
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
+  "cat-dental-disease": [
+    { title: "Dental Disorders of Cats", publisher: "Merck Veterinary Manual", url: "https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/dental-disorders-of-cats" },
+    { title: "Dental Care", publisher: "Cornell Feline Health Center", url: "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/dental-care" },
+  ],
+  "dog-arthritis-care": [
+    { title: "Osteoarthritis in Dogs", publisher: "American College of Veterinary Surgeons", url: "https://www.acvs.org/small-animal/osteoarthritis-in-dogs/" },
+    { title: "Osteoarthritis", publisher: "Merck Veterinary Manual", url: "https://www.merckvetmanual.com/dog-owners/bone-joint-and-muscle-disorders-of-dogs/osteoarthritis-in-dogs" },
+  ],
+  "pet-emergency-first-aid": [
+    { title: "First Aid for Pets", publisher: "American Veterinary Medical Association", url: "https://www.avma.org/resources/pet-owners/petcare/first-aid-tips-pet-owners" },
+    { title: "Pet First Aid", publisher: "American Red Cross", url: "https://www.redcross.org/take-a-class/first-aid/pet-first-aid" },
+  ],
   "dog-safe-vegetables": [
     {
       title: "Fruits and Vegetables Dogs Can and Can't Eat",
@@ -125,6 +139,11 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
       title: "AVSAB Puppy Socialization Position Statement",
       publisher: "American Veterinary Society of Animal Behavior",
       url: "https://avsab.org/wp-content/uploads/2019/01/Puppy-Socialization-Position-Statement-FINAL.pdf",
+    },
+    {
+      title: "Puppy Socialization: How to Socialize a Puppy",
+      publisher: "American Kennel Club",
+      url: "https://www.akc.org/expert-advice/training/puppy-socialization/",
     },
   ],
   "dog-homemade-food": [
@@ -312,6 +331,11 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
       title: "How to Trim a Dog's Nails",
       publisher: "VCA Animal Hospitals",
       url: "https://vcahospitals.com/know-your-pet/how-to-trim-a-dogs-nails",
+    },
+    {
+      title: "How to Trim Your Dog's Nails Safely",
+      publisher: "American Kennel Club",
+      url: "https://www.akc.org/expert-advice/health/how-to-trim-dogs-nails-safely/",
     },
   ],
   "cat-litter-comparison": [
@@ -713,6 +737,8 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   ],
 };
 
-export function getArticleSources(slug: string): ArticleSource[] {
-  return ARTICLE_SOURCES[slug] ?? [];
+export function getArticleSources(category: ArticleCategory | string, slug?: string): ArticleSource[] {
+  // Prefer the page-specific map; the category argument keeps the API stable
+  // for callers that want to provide a category fallback later.
+  return ARTICLE_SOURCES[slug ?? category] ?? [];
 }

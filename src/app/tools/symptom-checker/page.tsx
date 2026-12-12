@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["狗嘔吐", "貓拉肚子", "寵物生病症狀", "狗狗食慾不振", "貓咪嘔吐", "寵物症狀自我診斷"],
   path: PAGE_PATH,
 });
+metadata.robots = { index: false, follow: true };
 
 export default function SymptomCheckerPage() {
   const breadcrumb = breadcrumbListSchema([

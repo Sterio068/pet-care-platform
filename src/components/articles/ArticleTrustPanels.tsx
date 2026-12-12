@@ -100,7 +100,7 @@ export function ArticleLeadPanel({
           <div>
             <dt className="font-bold text-ink-900">編輯方式</dt>
             <dd className="mt-1 text-ink-700">
-              由毛孩照護站編輯部整理，優先採用獸醫組織、政府、學術或動物醫院教學資料。
+              由 SterioCheng 維護整理，未經獸醫專業審閱；優先採用獸醫組織、政府、學術或動物醫院教學資料。
             </dd>
           </div>
           <div>

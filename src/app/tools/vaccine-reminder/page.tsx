@@ -15,6 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["疫苗提醒", "狗疫苗時間", "貓疫苗日期", "預防針時間", "幼犬疫苗"],
   path: PAGE_PATH,
 });
+metadata.robots = { index: false, follow: true };
 
 export default function VaccineReminderPage() {
   const breadcrumb = breadcrumbListSchema([

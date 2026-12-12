@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getAllArticles } from "@/lib/articles";
-import { getAllBreeds } from "@/data/breeds";
 import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbListSchema } from "@/lib/seo";
@@ -38,13 +37,7 @@ export default async function SearchPage({ searchParams }: Props) {
       )
     : [];
 
-  const breeds = query
-    ? getAllBreeds().filter(
-        (b) =>
-          b.name.toLowerCase().includes(query) ||
-          b.nameEn.toLowerCase().includes(query),
-      )
-    : [];
+  const breeds: Array<{ slug: string; name: string; nameEn: string; petType: "dog" | "cat" }> = [];
 
   const total = articles.length + breeds.length;
 

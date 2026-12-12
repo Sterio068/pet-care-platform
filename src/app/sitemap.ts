@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
-import { getAllArticles, TAGS } from "@/lib/articles";
-import { getAllBreeds } from "@/data/breeds";
-import { BREED_TRAITS } from "@/lib/breed-traits";
+import { getAllArticles } from "@/lib/articles";
 import type { ArticleCategory } from "@/types";
 
 const DATE_SITE_UPDATED = new Date("2026-05-08T00:00:00.000Z");
@@ -44,17 +42,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/contact`, lastModified: DATE_CONTENT_REVIEWED, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/faq`, lastModified: DATE_CONTENT_REVIEWED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/tools/pet-age`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tools/vaccine-schedule`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tools/symptom-checker`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tools/food-calculator`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/weight-tracker`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/cost-calculator`, lastModified: DATE_CONTENT_REVIEWED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/breed-match`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/name-generator`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tools/vaccine-reminder`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/breed-compare`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tools/toxic-checker`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/tools/emergency-guide`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/food-compare`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/vet-prep`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/privacy`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "yearly", priority: 0.3 },
@@ -62,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/sitemap`, lastModified: latestArticleUpdate, changeFrequency: "weekly", priority: 0.4 },
   ];
 
-  const categories: MetadataRoute.Sitemap = ARTICLE_CATEGORIES.map((category) => ({
+  const categories: MetadataRoute.Sitemap = ARTICLE_CATEGORIES.filter((category) => !["health", "food"].includes(category)).map((category) => ({
     url: `${SITE_URL}/articles/category/${category}`,
     lastModified: latestArticleDate(category),
     changeFrequency: "weekly",
@@ -76,26 +68,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const breeds: MetadataRoute.Sitemap = getAllBreeds().map((b) => ({
-    url: `${SITE_URL}/breeds/${b.slug}`,
-    lastModified: DATE_SITE_LAUNCHED,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  const tags: MetadataRoute.Sitemap = TAGS.map((t) => ({
-    url: `${SITE_URL}/articles/tag/${t.slug}`,
-    lastModified: DATE_SITE_UPDATED,
-    changeFrequency: "weekly",
-    priority: 0.6,
-  }));
-
-  const traits: MetadataRoute.Sitemap = BREED_TRAITS.map((t) => ({
-    url: `${SITE_URL}/breeds/trait/${t.slug}`,
-    lastModified: DATE_SITE_LAUNCHED,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const breeds: MetadataRoute.Sitemap = [];
+  const tags: MetadataRoute.Sitemap = [];
+  const traits: MetadataRoute.Sitemap = [];
 
   return [...base, ...categories, ...articles, ...breeds, ...tags, ...traits];
 }

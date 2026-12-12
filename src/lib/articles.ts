@@ -1,10 +1,11 @@
 import type { ArticleMeta, ArticleCategory } from "@/types";
+import { contentStatus, isIndexableArticle } from "@/lib/content-policy";
 
 /**
  * 文章 metadata 集中管理
  * 每篇 MDX 檔案（src/content/articles/{slug}.mdx）都必須在此註冊
  */
-export const ARTICLES: ArticleMeta[] = [
+const RAW_ARTICLES: ArticleMeta[] = [
   {
     slug: "puppy-first-year",
     title: "幼犬第一年完全照護指南",
@@ -458,7 +459,7 @@ export const ARTICLES: ArticleMeta[] = [
     slug: "pet-nutrition-complete-guide",
     title: "寵物營養學入門：狗貓每日所需營養素完整解析",
     description:
-      "蛋白質、脂肪、碳水化合物、維生素與礦物質——狗貓需要的營養素有什麼不同？從AAFCO與WSAVA標準出發，解讀飼料成分表、自製飲食均衡原則與生命階段營養需求。",
+      "解析蛋白質、脂肪、碳水化合物、維生素與礦物質的狗貓需求差異；從 AAFCO 與 WSAVA 指引出發，說明飼料標示、自製飲食與生命階段營養重點。",
     category: "food",
     keywords: ["寵物營養", "狗貓營養", "寵物飼料成分", "AAFCO", "WSAVA", "寵物飲食", "自製寵物食"],
     publishedAt: "2026-07-10",
@@ -475,6 +476,11 @@ export const ARTICLES: ArticleMeta[] = [
     readingMinutes: 10,
   },
 ];
+
+export const ARTICLES: ArticleMeta[] = RAW_ARTICLES.map((article) => ({
+  ...article,
+  contentStatus: article.contentStatus ?? contentStatus(article.slug),
+}));
 
 export const CATEGORY_LABELS: Record<ArticleCategory, string> = {
   health: "健康",
@@ -493,9 +499,15 @@ export const CATEGORY_COLORS: Record<ArticleCategory, string> = {
 };
 
 export function getAllArticles(): ArticleMeta[] {
-  return [...ARTICLES].sort(
+  return ARTICLES.filter(isIndexableArticle).sort(
     (a, b) =>
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+}
+
+export function getAllArticlesIncludingImprove(): ArticleMeta[] {
+  return [...ARTICLES].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 }
 
@@ -599,8 +611,10 @@ export function getArticlesByTagSlug(slug: string): ArticleMeta[] {
 
 // 找出一篇文章命中的所有 tag（供文章詳情頁顯示 tag chips）
 export function getTagsForArticle(article: ArticleMeta): TagDef[] {
-  const haystack = `${article.title} ${article.description} ${article.keywords.join(" ")}`;
-  return TAGS.filter((t) => t.match.some((m) => haystack.includes(m)));
+  // Tag landing pages are temporarily excluded from discovery while their
+  // content is being reviewed; keep direct article pages uncluttered too.
+  void article;
+  return [];
 }
 
 export function getArticleNeighbors(slug: string): {

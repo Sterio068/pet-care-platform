@@ -16,10 +16,6 @@ function pass(label) {
   record("PASS", label);
 }
 
-function warn(label, message) {
-  record("WARN", label, message);
-}
-
 function fail(label, message) {
   record("FAIL", label, message);
 }
@@ -81,6 +77,44 @@ const articleMetadataSlugs = [
   ...articleMetadataSection.matchAll(/slug:\s*"([a-z0-9-]+)"/g),
 ].map((match) => match[1]);
 const sourceBySlug = sourceCounts(sourcesText);
+const policyText = await readFile(path.join(root, "src/lib/content-policy.ts"), "utf8");
+const improveSlugs = new Set(
+  [...policyText.matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]),
+);
+const sitemapText = await readFile(path.join(root, "src/app/sitemap.ts"), "utf8");
+const searchIndexText = await readFile(path.join(root, "src/lib/search-index.ts"), "utf8");
+const articlePageText = await readFile(path.join(root, "src/app/articles/[slug]/page.tsx"), "utf8");
+const expectedImproveArticles = [
+  ...articleMetadataSlugs.filter((slug) => {
+    const category = articlesText.match(new RegExp(`slug:\\s*"${slug}"[\\s\\S]{0,1000}?category:\\s*"([^\"]+)"`))?.[1];
+    return category === "health" || category === "food";
+  }),
+  "pet-emergency-first-aid",
+];
+const missingImprovePolicy = expectedImproveArticles.filter((slug) => !policyText.includes(`"${slug}"`));
+if (missingImprovePolicy.length === 0) {
+  pass("Health, food, and emergency articles are covered by improve policy");
+} else {
+  fail("Improve article policy coverage", missingImprovePolicy.join(", "));
+}
+const blockedSitemapPaths = [
+  "/tools/symptom-checker",
+  "/tools/toxic-checker",
+  "/tools/emergency-guide",
+  "/tools/food-calculator",
+  "/tools/vaccine-schedule",
+  "/tools/vaccine-reminder",
+];
+if (blockedSitemapPaths.every((pathname) => !sitemapText.includes(pathname))) {
+  pass("High-risk tools are excluded from sitemap generation");
+} else {
+  fail("High-risk tool sitemap exclusion", "one or more blocked tool paths remain in sitemap source");
+}
+if (searchIndexText.includes("const breeds: SearchItem[] = []")) {
+  pass("Breed detail pages are excluded from site search");
+} else {
+  fail("Breed search exclusion", "breed detail records remain in search index");
+}
 
 const missingMetadata = articleSlugs.filter((slug) => !articleMetadataSlugs.includes(slug));
 const missingMdx = articleMetadataSlugs.filter((slug) => !articleSlugs.includes(slug));
@@ -111,7 +145,7 @@ for (const file of files) {
   if (units < minContentUnits) thinArticles.push(`${slug} (${units})`);
   if (headingCount < minHeadingCount) lowHeadingArticles.push(`${slug} (${headingCount})`);
   if (sourceCount < 1) missingSources.push(slug);
-  if (internalLinks < 1) lowInternalLinks.push(slug);
+  if (!improveSlugs.has(slug) && internalLinks < 2) lowInternalLinks.push(`${slug} (${internalLinks})`);
 }
 
 if (thinArticles.length === 0) {
@@ -132,10 +166,25 @@ if (missingSources.length === 0) {
   fail("Article source coverage", missingSources.join(", "));
 }
 
-if (lowInternalLinks.length === 0) {
-  pass("All articles include at least one contextual internal link");
+const indexableSourceGaps = articleMetadataSlugs
+  .filter((slug) => !expectedImproveArticles.includes(slug))
+  .filter((slug) => (sourceBySlug.get(slug) ?? 0) < 2);
+if (indexableSourceGaps.length === 0) {
+  pass("Every retained indexable article has at least two source entries");
 } else {
-  warn("Internal linking opportunities", lowInternalLinks.join(", "));
+  fail("Indexable article source depth", indexableSourceGaps.join(", "));
+}
+
+if (articlePageText.includes("RelatedArticles") && articlePageText.includes("getArticleNeighbors") && articlePageText.includes("isIndexableArticle")) {
+  pass("Article shell keeps indexable related-link discovery available");
+} else {
+  fail("Indexable article internal links", "article shell does not provide filtered related links");
+}
+
+if (lowInternalLinks.length === 0) {
+  pass("Every retained indexable article includes at least two contextual internal links");
+} else {
+  fail("Indexable internal-link depth", lowInternalLinks.join(", "));
 }
 
 const sourceUrls = [...sourcesText.matchAll(/url:\s*"([^"]+)"/g)].map((match) => match[1]);

@@ -3,12 +3,9 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import {
   getAllArticles,
-  getAllTags,
   CATEGORY_LABELS,
 } from "@/lib/articles";
 import type { ArticleCategory } from "@/types";
-import { getAllBreeds, getBreedsByPetType } from "@/data/breeds";
-import { BREED_TRAITS } from "@/lib/breed-traits";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -21,24 +18,16 @@ export const metadata: Metadata = buildPageMetadata({
 
 const TOOLS = [
   { href: "/tools/pet-age", label: "寵物年齡換算" },
-  { href: "/tools/vaccine-schedule", label: "疫苗時程表" },
-  { href: "/tools/symptom-checker", label: "症狀檢查器" },
-  { href: "/tools/food-calculator", label: "餵食計算機" },
   { href: "/tools/weight-tracker", label: "體重追蹤" },
   { href: "/tools/cost-calculator", label: "養寵花費" },
   { href: "/tools/breed-match", label: "品種配對" },
   { href: "/tools/breed-compare", label: "品種比較" },
   { href: "/tools/name-generator", label: "寵物取名" },
-  { href: "/tools/vaccine-reminder", label: "疫苗提醒" },
   { href: "/tools/food-compare", label: "飼料比較" },
-  { href: "/tools/toxic-checker", label: "毒物查詢" },
-  { href: "/tools/emergency-guide", label: "急救指南" },
   { href: "/tools/vet-prep", label: "就醫準備" },
 ];
 
 const CATEGORIES: ArticleCategory[] = [
-  "health",
-  "food",
   "behavior",
   "grooming",
   "beginner",
@@ -46,10 +35,9 @@ const CATEGORIES: ArticleCategory[] = [
 
 export default function HtmlSitemapPage() {
   const articles = getAllArticles();
-  const tags = getAllTags();
-  const dogs = getBreedsByPetType("dog");
-  const cats = getBreedsByPetType("cat");
-  const totalBreeds = getAllBreeds().length;
+  const tags: Array<{ slug: string; label: string; count: number }> = [];
+  const dogs: Array<{ slug: string; name: string }> = [];
+  const cats: Array<{ slug: string; name: string }> = [];
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-10 md:py-16">
@@ -60,7 +48,7 @@ export default function HtmlSitemapPage() {
           網站地圖
         </h1>
         <p className="text-ink-500 leading-relaxed">
-          毛孩照護站所有頁面的完整索引。包含 {TOOLS.length} 個工具、{articles.length} 篇文章與 {totalBreeds} 種狗貓品種介紹。
+          毛孩照護站目前可索引的工具與文章。品質審核中的品種、標籤與高風險工具仍可直接造訪，但暫不列入發現入口。
         </p>
       </header>
 
@@ -144,25 +132,9 @@ export default function HtmlSitemapPage() {
         </section>
       )}
 
-      {/* 品種場景 */}
-      <section className="mb-12">
-        <h2 className="text-xl font-bold text-ink-900 mb-4 flex items-center gap-2">
-          <span className="w-1 h-5 bg-brand-500 rounded-full" aria-hidden="true" />
-          依需求找品種（{BREED_TRAITS.length}）
-        </h2>
-        <ul className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
-          {BREED_TRAITS.map((t) => (
-            <li key={t.slug}>
-              <Link
-                href={`/breeds/trait/${t.slug}`}
-                className="text-ink-700 hover:text-brand-600"
-              >
-                {t.emoji} {t.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <p className="mb-12 rounded-xl border border-cream-300 bg-cream-50 p-4 text-sm leading-relaxed text-ink-600">
+        品種與依需求篩選頁目前保留直接網址，待逐頁補齊圖片與獨特內容後再恢復索引。
+      </p>
 
       {/* 全部文章 */}
       <section className="mb-12">
@@ -185,7 +157,7 @@ export default function HtmlSitemapPage() {
       </section>
 
       {/* 狗狗品種 */}
-      <section className="mb-12">
+      {dogs.length > 0 && <section className="mb-12">
         <h2 className="text-xl font-bold text-ink-900 mb-4 flex items-center gap-2">
           <span className="w-1 h-5 bg-brand-500 rounded-full" aria-hidden="true" />
           狗狗品種（{dogs.length}）
@@ -202,10 +174,10 @@ export default function HtmlSitemapPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
 
       {/* 貓咪品種 */}
-      <section className="mb-12">
+      {cats.length > 0 && <section className="mb-12">
         <h2 className="text-xl font-bold text-ink-900 mb-4 flex items-center gap-2">
           <span className="w-1 h-5 bg-brand-500 rounded-full" aria-hidden="true" />
           貓咪品種（{cats.length}）
@@ -222,7 +194,7 @@ export default function HtmlSitemapPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
 
       <footer className="pt-6 border-t border-cream-300 text-sm text-ink-500">
         <p>

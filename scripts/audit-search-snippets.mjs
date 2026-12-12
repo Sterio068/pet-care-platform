@@ -84,7 +84,7 @@ function getArticles(sourceText) {
   function visit(node) {
     if (
       ts.isVariableDeclaration(node) &&
-      node.name.getText(sourceFile) === "ARTICLES" &&
+      ["ARTICLES", "RAW_ARTICLES"].includes(node.name.getText(sourceFile)) &&
       node.initializer &&
       ts.isArrayLiteralExpression(node.initializer)
     ) {
