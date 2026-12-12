@@ -21,17 +21,17 @@ const CATEGORY_TOOLS: Record<ArticleCategory, ToolSuggestion[]> = {
   ],
   behavior: [
     { href: "/tools/breed-match", icon: "🎯", title: "品種配對", desc: "找到最適合你的品種" },
-    { href: "/tools/symptom-checker", icon: "🩺", title: "症狀檢查器", desc: "行為異常也可能是身體問題" },
+    { href: "/tools/vet-prep", icon: "🏥", title: "就醫準備清單", desc: "行為突然改變時，整理觀察紀錄再看診" },
     { href: "/tools/pet-age", icon: "🎂", title: "年齡換算", desc: "了解毛孩的生命階段" },
   ],
   grooming: [
-    { href: "/tools/food-calculator", icon: "🥣", title: "餵食計算機", desc: "均衡飲食從份量開始" },
     { href: "/tools/weight-tracker", icon: "📊", title: "體重追蹤", desc: "監控健康體重範圍" },
+    { href: "/tools/breed-compare", icon: "⚖️", title: "品種比較", desc: "比較不同品種的掉毛與美容需求" },
     { href: "/tools/pet-age", icon: "🎂", title: "年齡換算", desc: "不同年齡的美容需求不同" },
   ],
   beginner: [
     { href: "/tools/pet-age", icon: "🎂", title: "年齡換算", desc: "看看毛孩相當於人類幾歲" },
-    { href: "/tools/vaccine-schedule", icon: "💉", title: "疫苗時程表", desc: "完整幼犬幼貓預防針時間表" },
+    { href: "/tools/vet-prep", icon: "🏥", title: "就醫準備清單", desc: "第一次看診前要準備的資料" },
     { href: "/tools/cost-calculator", icon: "💰", title: "養寵花費試算", desc: "評估每月養寵費用" },
   ],
 };

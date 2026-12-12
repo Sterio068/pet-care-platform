@@ -276,7 +276,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
   { slug: "cat-purring-meaning", title: "貓咪咕嚕聲的 4 種含意：不只是開心", description: "貓咪咕嚕可能是放鬆、討食、緊張或疼痛時的自我安撫。用情境與身體訊號一起判斷。", category: "behavior", keywords: ["貓咕嚕", "貓呼嚕", "貓聲音"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
   { slug: "pet-insurance-guide", title: "寵物保險值得買嗎？台灣方案完整比較", description: "從等待期、自負額、理賠上限、既往症與醫療基金角度，判斷寵物保險是否適合你家毛孩。", category: "beginner", keywords: ["寵物保險", "狗保險", "貓保險"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
   { slug: "dog-homemade-food", title: "狗狗鮮食入門：3 道簡單食譜與注意事項", description: "鮮食可以加菜，但長期主食需要營養平衡。整理 3 道入門加菜、禁忌食材與食安重點。", category: "food", keywords: ["狗鮮食", "狗食譜", "自製飼料"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
-  { slug: "pet-travel-guide", title: "帶毛孩旅行攻略：交通、住宿與行前清單", description: "從健康評估、交通官方規則、住宿確認到回家後觀察，整理狗貓旅行前後的安全清單。", category: "beginner", keywords: ["帶狗旅行", "寵物旅行", "寵物友善"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
+  { slug: "pet-travel-guide", title: "帶毛孩旅行攻略：交通、住宿與行前清單", description: "從健康評估、交通官方規則、住宿確認到回家後觀察，整理狗貓旅行前後的安全清單。", category: "beginner", keywords: ["帶狗旅行", "寵物旅行", "寵物友善"], publishedAt: "2026-04-06", updatedAt: "2026-12-12", readingMinutes: 6 },
   { slug: "cat-indoor-enrichment", title: "室內貓環境豐富化：5 大原則", description: "整理室內貓需要的安全休息點、分散資源、狩獵式玩耍、垂直空間與穩定互動，改善無聊與壓力行為。", category: "behavior", keywords: ["室內貓", "貓環境", "貓玩具"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
   { slug: "dog-ear-care", title: "狗狗耳朵清潔完整指南", description: "耳朵不是越洗越好。學會分辨健康耳朵、正確清潔步驟、過度清潔風險與就醫警訊。", category: "grooming", keywords: ["狗耳朵清潔", "狗耳朵臭", "狗中耳炎"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
   { slug: "cat-carrier-training", title: "貓咪外出籠訓練：7 天減壓法", description: "整理 7 天貓咪外出籠練習、就醫當天減壓技巧與緊急放籠方式，讓外出籠變成安全空間。", category: "behavior", keywords: ["貓外出籠", "貓看醫生", "貓訓練"], publishedAt: "2026-04-06", updatedAt: "2026-04-30", readingMinutes: 6 },
@@ -363,6 +363,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "beginner",
     keywords: ["狗狗寄宿", "寵物旅館", "寄宿家庭", "過年寵物安置", "帶狗旅行"],
     publishedAt: "2026-05-09",
+    updatedAt: "2026-12-12",
     readingMinutes: 6,
   },
   {
@@ -474,6 +475,46 @@ const RAW_ARTICLES: ArticleMeta[] = [
     keywords: ["老年寵物", "老狗照護", "老貓照護", "寵物老化", "高齡寵物健檢", "老狗老貓", "寵物安寧照護"],
     publishedAt: "2026-07-10",
     readingMinutes: 10,
+  },
+  {
+    slug: "pet-registration-microchip-guide",
+    title: "寵物登記與植入晶片怎麼辦？流程、費用、期限與罰則",
+    description:
+      "狗和貓都要在出生 4 個月內登記並植入晶片。整理去哪裡辦、要帶什麼、晶片 300 元與登記費、轉讓搬家走失死亡的變更期限，以及未登記與棄養的罰鍰。",
+    category: "beginner",
+    keywords: ["寵物登記", "貓登記", "寵物晶片", "寵物登記費用", "寵物登記罰款", "晶片資料更新"],
+    publishedAt: "2026-12-12",
+    readingMinutes: 7,
+  },
+  {
+    slug: "pet-winter-care-taiwan",
+    title: "冬季寵物保暖與居家安全：寒流來時狗貓要注意什麼",
+    description:
+      "台灣冬天的風險是濕冷與溫差。對照中央氣象署低溫燈號，整理戶外睡窩、散步時段、電暖器與電線、熱水器通風、發動前拍引擎蓋與停電備用包。",
+    category: "beginner",
+    keywords: ["寵物保暖", "狗冬天", "貓冬天", "寒流寵物", "寵物電暖器", "冬天遛狗"],
+    publishedAt: "2026-12-12",
+    readingMinutes: 7,
+  },
+  {
+    slug: "lunar-new-year-pet-care",
+    title: "春節連假寵物照顧：鞭炮煙火、年菜禁忌與留守安排",
+    description:
+      "2027 年春節連假 7 天。整理鞭炮煙火前的安全房間與晶片確認、年菜與零食禮盒要收好的食物、寄養業者許可證怎麼看，以及到府照顧要交代的事。",
+    category: "behavior",
+    keywords: ["過年寵物", "春節寵物照顧", "狗怕鞭炮", "貓怕煙火", "寵物年菜禁忌", "寵物寄養許可證"],
+    publishedAt: "2026-12-12",
+    readingMinutes: 8,
+  },
+  {
+    slug: "pet-public-transport-taiwan",
+    title: "帶寵物搭高鐵、台鐵、捷運：容器尺寸與最新規定比較",
+    description:
+      "依高鐵、台鐵與台北捷運官方規定整理：容器 55×45×38 公分怎麼量、高鐵不收軟袋、台鐵違規會被請下車、捷運寵物推車的時段與 80 元專用票。",
+    category: "beginner",
+    keywords: ["寵物搭高鐵", "寵物搭台鐵", "寵物搭捷運", "寵物推車捷運", "寵物外出籠尺寸", "帶狗搭車"],
+    publishedAt: "2026-12-12",
+    readingMinutes: 7,
   },
 ];
 

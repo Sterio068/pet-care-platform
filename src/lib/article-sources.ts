@@ -177,9 +177,9 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
       url: "https://www.thsrc.com.tw/ArticleContent/2f73bfbb-d9bb-400e-b806-f6c5ba539368",
     },
     {
-      title: "國營臺灣鐵路股份有限公司旅客運送契約",
+      title: "國營臺灣鐵路股份有限公司旅客運送契約（114 年 4 月 21 日備查）",
       publisher: "台鐵公司",
-      url: "https://www.railway.gov.tw/tra-tip-web/tip/file/4b5dfba4-8910-40cf-a4c8-6ea78b3c5012",
+      url: "https://www.railway.gov.tw/tra-tip-web/tip/file/ce38b525-422a-42b6-8fd6-9b1d02569aee",
     },
   ],
   "cat-indoor-enrichment": [
@@ -733,6 +733,94 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
       title: "2019 AAHA Canine Life Stage Guidelines",
       publisher: "American Animal Hospital Association",
       url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/canine-life-stage-2019/2019-aaha-canine-life-stage-guidelines-final.pdf",
+    },
+  ],
+  "pet-registration-microchip-guide": [
+    {
+      title: "動物保護法（第 19、20、29、31 條）",
+      publisher: "全國法規資料庫",
+      url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0060027",
+    },
+    {
+      title: "寵物登記管理辦法",
+      publisher: "全國法規資料庫",
+      url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0060029",
+    },
+    {
+      title: "我國寵物登記制度之發展歷程與現況（農政與農情）",
+      publisher: "農業部",
+      url: "https://www.moa.gov.tw/ws.php?id=2517704",
+    },
+    {
+      title: "114 年年報：提升動物保護",
+      publisher: "農業部",
+      url: "https://www.moa.gov.tw/ws.php?id=2517529",
+    },
+  ],
+  "pet-winter-care-taiwan": [
+    {
+      title: "Cold Weather Safety Tips",
+      publisher: "American Veterinary Medical Association",
+      url: "https://www.avma.org/sites/default/files/resources/ColdWeatherSafety.pdf",
+    },
+    {
+      title: "低溫資訊（燈號發布標準）",
+      publisher: "中央氣象署",
+      url: "https://www.cwa.gov.tw/V8/C/P/Warning/W28.html",
+    },
+    {
+      title: "防範無形殺手：一氧化碳中毒",
+      publisher: "衛生福利部",
+      url: "https://www.mohw.gov.tw/cp-3539-28818-1.html",
+    },
+  ],
+  "lunar-new-year-pet-care": [
+    {
+      title: "政院核定 116 年辦公日曆表 3 天以上連假 9 個",
+      publisher: "馬祖日報（連江縣政府）",
+      url: "https://www.matsu-news.gov.tw/news/article/243000",
+    },
+    {
+      title: "Fireworks and holiday safety for pets",
+      publisher: "American Veterinary Medical Association",
+      url: "https://www.avma.org/resources/pet-owners/petcare/july-4-safety",
+    },
+    {
+      title: "People Foods to Avoid Feeding Your Pets",
+      publisher: "ASPCA",
+      url: "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+    },
+    {
+      title: "動物保護法（第 22 條）",
+      publisher: "全國法規資料庫",
+      url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0060027",
+    },
+    {
+      title: "特定寵物業管理辦法",
+      publisher: "臺北市法規查詢系統",
+      url: "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL014743",
+    },
+  ],
+  "pet-public-transport-taiwan": [
+    {
+      title: "乘車須知（攜帶動物乘車限制）",
+      publisher: "台灣高鐵",
+      url: "https://www.thsrc.com.tw/ArticleContent/2f73bfbb-d9bb-400e-b806-f6c5ba539368",
+    },
+    {
+      title: "國營臺灣鐵路股份有限公司旅客運送契約（114 年 4 月 21 日備查）",
+      publisher: "台鐵公司",
+      url: "https://www.railway.gov.tw/tra-tip-web/tip/file/ce38b525-422a-42b6-8fd6-9b1d02569aee",
+    },
+    {
+      title: "臺北大眾捷運股份有限公司旅客運送章則",
+      publisher: "臺北捷運公司",
+      url: "https://www-ws.gov.taipei/001/Upload/405/relfile/18288/7637/916999dd-e445-4cc8-992c-4a411aa39211.pdf",
+    },
+    {
+      title: "帶寵物車搭捷運",
+      publisher: "臺北捷運公司",
+      url: "https://www.metro.taipei/cp.aspx?n=1C0B590C4F31CB5E",
     },
   ],
 };

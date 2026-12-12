@@ -8,13 +8,16 @@ import { getIndexableTools, getToolsByGroup, TOOL_GROUPS } from "@/lib/tool-cata
 export const metadata: Metadata = buildPageMetadata({
   title: "毛孩工具總覽 — 寵物健康實用工具合集",
   description:
-    "毛孩照護站提供的所有免費寵物工具，包括年齡換算、疫苗時程、症狀檢查、餵食計算等，幫助飼主科學養寵。",
+    "毛孩照護站的免費寵物工具：年齡換算、體重追蹤、養寵花費試算、飼料每千卡成本比較、品種配對與比較、就醫準備清單與取名器，免註冊、手機可用。",
   keywords: ["寵物工具", "毛孩工具", "狗貓健康工具"],
   path: "/tools",
 });
 
 export default function ToolsIndexPage() {
   const tools = getIndexableTools();
+  // Hide groups whose tools are all still under review (noindex), so the
+  // page never shows an empty "0 TOOLS" section.
+  const groups = TOOL_GROUPS.filter((group) => getToolsByGroup(group.id).length > 0);
   return (
     <div className="bg-cream-100">
       <section className="border-b border-cream-300 bg-cream-50">
@@ -58,7 +61,7 @@ export default function ToolsIndexPage() {
       <section className="py-10 md:py-14">
         <div className="container-page">
           <div className="mb-8 flex flex-wrap gap-2">
-            {TOOL_GROUPS.map((group) => (
+            {groups.map((group) => (
               <a
                 key={group.id}
                 href={`#${group.id}`}
@@ -70,7 +73,7 @@ export default function ToolsIndexPage() {
           </div>
 
           <div className="space-y-12">
-            {TOOL_GROUPS.map((group) => {
+            {groups.map((group) => {
               const tools = getToolsByGroup(group.id);
 
               return (

@@ -184,8 +184,13 @@ export const TOOLS: ToolCatalogItem[] = [
   },
 ];
 
-export function getFeaturedTools() {
-  return TOOLS.filter((tool) => tool.featured && isIndexablePath(tool.href));
+export function getFeaturedTools(limit = 4) {
+  const indexable = TOOLS.filter((tool) => isIndexablePath(tool.href));
+  // Featured picks that are still under review (noindex) drop out; fill the
+  // row with other indexable tools so hubs never show a half-empty grid.
+  const featured = indexable.filter((tool) => tool.featured);
+  const rest = indexable.filter((tool) => !tool.featured);
+  return [...featured, ...rest].slice(0, limit);
 }
 
 export function getToolsByGroup(groupId: ToolGroupId) {
