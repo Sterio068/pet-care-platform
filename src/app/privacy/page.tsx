@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { buildPageMetadata, SITE_NAME } from "@/lib/seo";
@@ -17,7 +18,7 @@ export default function PrivacyPage() {
         隱私權政策
       </h1>
       <div className="prose prose-lg max-w-none text-ink-700 leading-relaxed space-y-6">
-        <p>最後更新日期：2026 年 5 月 25 日</p>
+        <p>最後更新日期：2026 年 12 月 12 日</p>
 
         <h2 className="text-xl font-bold text-ink-900">一、收集的資訊</h2>
         <p>
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl font-bold text-ink-900">七、資料保存與安全</h2>
         <p>
-          本站不要求會員註冊，也不會主動建立個人病歷或寵物健康檔案。若您透過 Email 主動聯絡，我們只會將來信用於回覆、查證內容與改善網站；除法律要求或保護網站安全外，不會出售或出租您的個人資料。
+          本站不要求會員註冊，也不會主動建立個人病歷或寵物健康檔案。若您透過聯絡表單留言，內容會存放在不公開的站務工單系統（GitHub 私人儲存庫），只有站長可以查看，我們只會將留言用於回覆、查證內容與改善網站；除法律要求或保護網站安全外，不會出售或出租您的個人資料。
         </p>
         <p>
           第三方分析與廣告服務可能依其政策保存匿名或彙整資料。您可透過瀏覽器設定、Cookie 管理工具或 Google 相關設定頁面調整追蹤與個人化廣告偏好。
@@ -82,7 +83,7 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl font-bold text-ink-900">十、聯絡方式</h2>
         <p>
-          若您對隱私權政策有任何疑問，歡迎來信 <a href="mailto:sterio068@gmail.com" className="text-brand-500 hover:underline">sterio068@gmail.com</a> 與我們聯繫。
+          若您對隱私權政策有任何疑問，歡迎透過<Link href="/contact" className="text-brand-500 hover:underline">聯絡頁</Link>的表單與我們聯繫。
         </p>
       </div>
     </div>
