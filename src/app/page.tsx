@@ -9,7 +9,7 @@ import {
   CATEGORY_COLORS,
 } from "@/lib/articles";
 import { getAllBreeds } from "@/data/breeds";
-import { getFeaturedTools, getIntentTools, TOOLS } from "@/lib/tool-catalog";
+import { getFeaturedTools, getIndexableTools, getIntentTools } from "@/lib/tool-catalog";
 import { getAllTopicClusters } from "@/lib/topic-clusters";
 
 const POPULAR_TOPICS = [
@@ -29,7 +29,7 @@ const CARE_STEPS = [
   },
   {
     label: "再計算",
-    title: "年齡、熱量、體重與疫苗",
+    title: "年齡、體重與長期花費",
     href: "/tools/pet-age",
   },
   {
@@ -50,6 +50,7 @@ export default function HomePage() {
   const popularBreeds = getAllBreeds().slice(0, 0);
   const featuredTools = getFeaturedTools();
   const intentTools = getIntentTools();
+  const toolCount = getIndexableTools().length;
   const clusters = getAllTopicClusters().slice(0, 0);
 
   return (
@@ -65,7 +66,7 @@ export default function HomePage() {
               先判斷，再照護。讓毛孩問題有清楚下一步。
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-700">
-              把狗貓健康工具、照護文章、品種百科整理成可以直接使用的路線。從症狀判斷到日常餵食，先知道該做什麼，再決定要查多深。
+              把狗貓健康工具、照護文章、品種百科整理成可以直接使用的路線。從就醫前整理到日常照護，先知道該做什麼，再決定要查多深。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -93,7 +94,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <span className="rounded-full bg-accent-50 px-3 py-1 text-xs font-bold text-accent-700">
-                14 個工具
+                {toolCount} 個工具
               </span>
             </div>
             <div className="space-y-3">
@@ -185,7 +186,7 @@ export default function HomePage() {
             title="最常用的照護工具"
             description="工具頁用產品式介面處理輸入和結果，適合手機上快速完成判斷。"
             actionHref="/tools"
-            actionLabel={`看全部 ${TOOLS.length} 個工具`}
+            actionLabel={`看全部 ${toolCount} 個工具`}
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {featuredTools.map((tool) => (

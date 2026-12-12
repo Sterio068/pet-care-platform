@@ -7,7 +7,9 @@ import { isMonetizablePath } from "@/lib/content-policy";
 
 export function AdSenseLoader() {
   const pathname = usePathname();
-  if (!ADSENSE_ID || !isMonetizablePath(pathname)) return null;
+  // Internal search results are noindex and never carry ads.
+  const isSearchPage = pathname === "/search" || pathname.startsWith("/search/");
+  if (!ADSENSE_ID || isSearchPage || !isMonetizablePath(pathname)) return null;
   return (
     <Script
       async

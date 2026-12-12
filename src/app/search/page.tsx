@@ -11,13 +11,16 @@ interface Props {
 export async function generateMetadata({ searchParams }: Props) {
   const { q } = await searchParams;
   const title = q ? `「${q}」搜尋結果` : "搜尋";
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title,
     description: q
       ? `毛孩照護站中關於「${q}」的文章與品種資訊`
       : "搜尋毛孩照護站的文章、品種與工具",
     path: q ? `/search?q=${encodeURIComponent(q)}` : "/search",
   });
+  // Internal search results are thin, auto-generated pages: keep them out of
+  // the index (links are still followed).
+  return { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function SearchPage({ searchParams }: Props) {

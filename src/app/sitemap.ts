@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 import { getAllArticles } from "@/lib/articles";
 import type { ArticleCategory } from "@/types";
 
-const DATE_SITE_UPDATED = new Date("2026-05-08T00:00:00.000Z");
+const DATE_SITE_UPDATED = new Date("2026-12-12T00:00:00.000Z");
 const DATE_CONTENT_REVIEWED = new Date("2026-04-30T00:00:00.000Z");
 const DATE_SITE_LAUNCHED = new Date("2026-04-06T00:00:00.000Z");
 type ArticleWithOptionalUpdatedAt = ReturnType<typeof getAllArticles>[number] & {
@@ -33,9 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestArticleUpdate = latestArticleDate();
   const base: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: DATE_SITE_UPDATED, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/tools`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/tools`, lastModified: DATE_SITE_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/articles`, lastModified: DATE_SITE_UPDATED, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/breeds`, lastModified: DATE_SITE_LAUNCHED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/breeds`, lastModified: DATE_SITE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/about`, lastModified: DATE_CONTENT_REVIEWED, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/editorial-policy`, lastModified: DATE_CONTENT_REVIEWED, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/sources`, lastModified: DATE_CONTENT_REVIEWED, changeFrequency: "monthly", priority: 0.6 },
