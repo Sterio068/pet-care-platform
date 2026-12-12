@@ -84,8 +84,26 @@ const improveSlugs = new Set(
 const sitemapText = await readFile(path.join(root, "src/app/sitemap.ts"), "utf8");
 const searchIndexText = await readFile(path.join(root, "src/lib/search-index.ts"), "utf8");
 const articlePageText = await readFile(path.join(root, "src/app/articles/[slug]/page.tsx"), "utf8");
+const reviewedText = await readFile(path.join(root, "src/lib/reviewed-articles.ts"), "utf8");
+const reviewedSlugs = new Set(
+  [...reviewedText.matchAll(/^\s*"([a-z0-9-]+)",?\s*$/gm)].map((match) => match[1]),
+);
+const reviewedInPolicy = [...reviewedSlugs].filter((slug) => improveSlugs.has(slug));
+const reviewedUnknown = [...reviewedSlugs].filter((slug) => !articleMetadataSlugs.includes(slug));
+if (reviewedInPolicy.length === 0 && reviewedUnknown.length === 0) {
+  pass(`Reviewed articles (${reviewedSlugs.size}) are out of the improve policy and registered`);
+} else {
+  fail(
+    "Reviewed article list",
+    [
+      ...reviewedInPolicy.map((slug) => `${slug} still in improve policy`),
+      ...reviewedUnknown.map((slug) => `${slug} not registered`),
+    ].join(", "),
+  );
+}
 const expectedImproveArticles = [
   ...articleMetadataSlugs.filter((slug) => {
+    if (reviewedSlugs.has(slug)) return false;
     const category = articlesText.match(new RegExp(`slug:\\s*"${slug}"[\\s\\S]{0,1000}?category:\\s*"([^\"]+)"`))?.[1];
     return category === "health" || category === "food";
   }),
