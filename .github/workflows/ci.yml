@@ -37,9 +37,25 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Lighthouse 13.9 requires Node >=22.19; keep Node 20 for build and tests above.
+      - name: Set up Node for Lighthouse
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Lighthouse CI
+        id: lighthouse
         run: |
           npm run start -- --hostname 127.0.0.1 --port 3000 &
-          npx --yes wait-on http://127.0.0.1:3000
-          npx --yes @lhci/cli autorun --config=.lighthouserc.json
+          npx --yes wait-on@9.0.3 --timeout 60000 http://127.0.0.1:3000
+          npx --yes @lhci/cli@0.18.0 autorun --config=.lighthouserc.json --failOnUploadFailure
 
+      - name: Upload Lighthouse reports
+        if: always() && steps.lighthouse.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
