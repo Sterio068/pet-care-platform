@@ -79,7 +79,7 @@ export default function VaccineSchedulePage() {
           </ul>
 
           <h3 className="text-xl font-semibold text-ink-900 mt-6 mb-3">
-            貓咪必打的核心疫苗
+            貓咪核心疫苗與狂犬病防疫
           </h3>
           <ul className="list-disc pl-5 space-y-2">
             <li>
@@ -92,7 +92,7 @@ export default function VaccineSchedulePage() {
               <strong>貓卡里西病毒：</strong>造成口腔潰瘍、鼻炎
             </li>
             <li>
-              <strong>狂犬病：</strong>法定必打，外出貓建議施打
+              <strong>狂犬病：</strong>依法應接種的健康貓滿 3 月齡即需施打、每年補強；符合地方公告的室內貓等例外才可免強制接種。實際情況請查<a href="https://www.aphia.gov.tw/ws.php?id=23525" className="text-brand-600 underline">各縣市公告</a>，並與獸醫討論。
             </li>
           </ul>
 
@@ -103,7 +103,7 @@ export default function VaccineSchedulePage() {
             <li>施打前請確認毛孩健康狀況良好、無發燒、無腹瀉</li>
             <li>打完疫苗後建議在醫院觀察 30 分鐘，避免過敏反應</li>
             <li>疫苗後 3-7 天內避免洗澡、劇烈運動</li>
-            <li>完整基礎免疫後，之後每年需補強一次</li>
+            <li>完整基礎免疫後，犬隻之後每年需補強一次；貓咪三合一補強依產品及獸醫評估，狂犬病依法應接種者仍須依公告每年補強。</li>
             <li>懷孕、哺乳中的母犬貓一般不建議施打</li>
           </ol>
 

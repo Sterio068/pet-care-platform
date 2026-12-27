@@ -489,6 +489,21 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   ],
   "cat-vaccination-guide": [
     {
+      title: "各縣市狂犬病疫苗免施打對象公告",
+      publisher: "農業部動植物防疫檢疫署",
+      url: "https://www.aphia.gov.tw/ws.php?id=23525",
+    },
+    {
+      title: "貓狂犬病防疫措施 Q&A",
+      publisher: "農業部動植物防疫檢疫署",
+      url: "https://www.aphia.gov.tw/ws.php?id=23524",
+    },
+    {
+      title: "動物傳染病防治條例第 45 條",
+      publisher: "全國法規資料庫",
+      url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0130003&flno=45",
+    },
+    {
       title: "2020 AAHA/AAFP Feline Vaccination Guidelines",
       publisher: "AAHA / AAFP",
       url: "https://catvets.com/resource/aaha-aafp-feline-vaccination-guidelines/",
@@ -613,6 +628,11 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
     },
   ],
   "kitten-first-year": [
+    {
+      title: "各縣市狂犬病疫苗免施打對象公告",
+      publisher: "農業部動植物防疫檢疫署",
+      url: "https://www.aphia.gov.tw/ws.php?id=23525",
+    },
     {
       title: "2021 AAHA/AAFP Feline Life Stage Guidelines",
       publisher: "AAHA / AAFP",

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PetTypeToggle } from "@/components/ui/PetTypeToggle";
-import { getVaccineSchedule } from "@/data/vaccines";
+import { CAT_RABIES_NOTICE, CAT_RABIES_SOURCE, getVaccineSchedule } from "@/data/vaccines";
 import type { PetType } from "@/types";
 
 export function VaccineTimeline() {
@@ -15,6 +15,12 @@ export function VaccineTimeline() {
         <PetTypeToggle value={petType} onChange={setPetType} />
       </div>
 
+      {petType === "cat" && (
+        <p className="text-sm text-ink-700 leading-relaxed">
+          {CAT_RABIES_NOTICE} <a className="text-brand-600 underline" href={CAT_RABIES_SOURCE}>各縣市公告</a>
+        </p>
+      )}
+
       <ol className="relative border-l-2 border-brand-200 ml-4 space-y-6">
         {schedule.map((entry, idx) => (
           <li key={idx} className="pl-6 relative">
@@ -25,7 +31,7 @@ export function VaccineTimeline() {
               </span>
               {entry.required ? (
                 <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-700">
-                  必要
+                  {petType === "cat" ? "核心疫苗" : "必要"}
                 </span>
               ) : (
                 <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-cream-200 text-ink-500">

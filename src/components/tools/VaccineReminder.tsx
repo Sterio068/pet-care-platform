@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { PetTypeToggle } from "@/components/ui/PetTypeToggle";
 import { Input } from "@/components/ui/Input";
 import { ResultCard } from "@/components/ui/ResultCard";
-import { getVaccineSchedule } from "@/data/vaccines";
+import { CAT_RABIES_NOTICE, CAT_RABIES_SOURCE, getVaccineSchedule } from "@/data/vaccines";
 import type { PetType } from "@/types";
 
 function addWeeks(date: Date, weeks: number): Date {
@@ -44,6 +44,12 @@ export function VaccineReminder() {
         <PetTypeToggle value={petType} onChange={setPetType} />
       </div>
 
+      {petType === "cat" && (
+        <p className="text-sm text-ink-700 leading-relaxed">
+          {CAT_RABIES_NOTICE} <a className="text-brand-600 underline" href={CAT_RABIES_SOURCE}>各縣市公告</a>
+        </p>
+      )}
+
       <Input
         label="毛孩出生日期"
         type="date"
@@ -55,7 +61,7 @@ export function VaccineReminder() {
       {schedule && (
         <>
           {nextVaccine && (
-            <ResultCard title="下次疫苗" accentColor="brand">
+            <ResultCard title={petType === "cat" ? "下次建議評估時間" : "下次疫苗"} accentColor="brand">
               <div className="text-2xl font-extrabold text-brand-600 mb-1">
                 {formatDate(nextVaccine.dueDate)}
               </div>
@@ -72,6 +78,9 @@ export function VaccineReminder() {
                   </span>
                 ))}
               </div>
+              {petType === "cat" && nextVaccine.note && (
+                <p className="mt-2 text-xs text-ink-500">{nextVaccine.note}</p>
+              )}
             </ResultCard>
           )}
 
@@ -102,7 +111,7 @@ export function VaccineReminder() {
                     </span>
                     {v.required ? (
                       <span className="text-xs px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">
-                        必要
+                        {petType === "cat" ? "核心疫苗" : "必要"}
                       </span>
                     ) : (
                       <span className="text-xs px-2 py-0.5 rounded-full bg-cream-200 text-ink-500 font-semibold">
@@ -114,7 +123,7 @@ export function VaccineReminder() {
                     )}
                   </div>
                   <div className="text-sm text-ink-700">
-                    預定日期：
+                    {petType === "cat" ? "建議評估日期：" : "預定日期："}
                     <strong
                       className={
                         v.past ? "text-ink-500" : "text-brand-600"
@@ -133,6 +142,9 @@ export function VaccineReminder() {
                       </span>
                     ))}
                   </div>
+                  {petType === "cat" && v.note && (
+                    <p className="mt-2 text-xs text-ink-500">{v.note}</p>
+                  )}
                 </div>
               </div>
             ))}

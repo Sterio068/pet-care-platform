@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "npm run lint && npm run typecheck && npm run content:audit && npm run snippet:audit && npm run schema:audit && npm run observability:audit && npm run sitekit:audit",
+    "test": "npm run lint && npm run typecheck && npm run content:audit && npm run snippet:audit && npm run schema:audit && npm run observability:audit && npm run sitekit:audit && node scripts/audit-cat-rabies.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "content:audit": "node scripts/audit-content-quality.mjs",
