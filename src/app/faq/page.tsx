@@ -18,7 +18,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "狂犬病疫苗是強制的嗎？",
-    a: "是的，台灣動物保護法規定，滿 3 個月以上的犬貓每年必須接種狂犬病疫苗，違者罰款 3-15 萬元。",
+    a: "依動物傳染病防治條例及地方公告，原則上滿 3 月齡且健康的犬貓須接種狂犬病疫苗、每年補強。自 2025 年 7 月 1 日起，符合各縣市公告的室內防逃、外出箱籠等條件的貓可免強制施打，但犬隻不適用室內貓例外。依法應施打而未依規定接種者，可依第 45 條處 3 萬至 15 萬元罰鍰。免施打不等於不需接種，仍應與獸醫討論。",
   },
   {
     q: "寵物結紮的最佳時機是？",
@@ -131,6 +131,13 @@ export default function FAQPage() {
               </summary>
               <div className="px-5 pb-4 text-ink-700 leading-relaxed text-sm md:text-base border-t border-cream-200 pt-3">
                 {f.a}
+                {f.q === "狂犬病疫苗是強制的嗎？" && (
+                  <p className="mt-2 text-sm">
+                    <a className="text-brand-600 underline" href="https://www.aphia.gov.tw/ws.php?id=23525">各縣市公告</a>
+                    {" · "}
+                    <a className="text-brand-600 underline" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0130003&flno=45">動物傳染病防治條例第 45 條</a>
+                  </p>
+                )}
               </div>
             </details>
           ))}

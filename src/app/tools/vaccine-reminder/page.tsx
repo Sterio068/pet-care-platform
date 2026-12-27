@@ -57,6 +57,7 @@ export default function VaccineReminderPage() {
           <p><strong>Q: 疫苗可以提前打嗎？</strong> 不建議。太早打會被母抗體中和，等於白打。按照標準時程最安全。</p>
           <p><strong>Q: 延遲一週有影響嗎？</strong> 延遲 1-2 週通常可以接受，但不應超過 2 週。如有延遲請告知獸醫師調整計畫。</p>
           <p><strong>Q: 成犬還需要打疫苗嗎？</strong> 需要。每年至少補強一次核心疫苗，狂犬病是法定每年必打。</p>
+          <p><strong>Q: 貓咪的提醒日期是法定接種期限嗎？</strong> 不是。此工具僅以出生日期估算一般評估時程，未判斷所在地公告或前次接種紀錄。狂犬病依法應接種的健康貓滿 3 月齡即須安排，符合地方免施打條件者也請與獸醫討論。</p>
           <p>更多疫苗資訊請參考<Link href="/tools/vaccine-schedule" className="text-brand-600">疫苗時程表</Link>。</p>
         </article>
         <ToolRelatedArticles toolSlug="vaccine-reminder" />

@@ -44,6 +44,9 @@ export const DOG_VACCINES: VaccineEntry[] = [
   },
 ];
 
+export const CAT_RABIES_NOTICE = "下列為一般疫苗評估時程，非狂犬病法定期限。依法應接種的健康貓滿 3 月齡即須依地方公告接種、每年補強；室內貓須符合當地防逃、外出箱籠等公告條件才可免強制接種。實際時間依前次接種、獸醫評估及所在地公告。";
+export const CAT_RABIES_SOURCE = "https://www.aphia.gov.tw/ws.php?id=23525";
+
 export const CAT_VACCINES: VaccineEntry[] = [
   {
     weekAge: 8,
@@ -61,16 +64,16 @@ export const CAT_VACCINES: VaccineEntry[] = [
   {
     weekAge: 16,
     label: "16 週齡 第三劑",
-    vaccines: ["三合一 + 狂犬病"],
+    vaccines: ["三合一", "狂犬病（另依公告）"],
     required: true,
-    note: "完成幼貓基礎免疫",
+    note: "三合一基礎免疫；狂犬病依法應施打者滿 3 月齡即須另行安排",
   },
   {
     weekAge: 52,
     label: "滿 1 歲",
-    vaccines: ["三合一 + 狂犬病"],
+    vaccines: ["三合一", "狂犬病（另依公告）"],
     required: true,
-    note: "每年定期補強",
+    note: "三合一依產品與獸醫建議；狂犬病依法應施打者每年補強，依前次接種與公告安排",
   },
 ];
 
