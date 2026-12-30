@@ -23,8 +23,8 @@ const POPULAR_TOPICS = [
 
 const CARE_STEPS = [
   {
-    label: "先判斷",
-    title: "急不急，需不需要就醫",
+    label: "先準備",
+    title: "整理就醫資訊",
     href: "/tools/vet-prep",
   },
   {
