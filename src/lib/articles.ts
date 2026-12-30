@@ -484,6 +484,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "beginner",
     keywords: ["寵物登記", "貓登記", "寵物晶片", "寵物登記費用", "寵物登記罰款", "晶片資料更新"],
     publishedAt: "2026-12-12",
+    updatedAt: "2026-12-30",
     readingMinutes: 7,
   },
   {
@@ -504,6 +505,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "behavior",
     keywords: ["過年寵物", "春節寵物照顧", "狗怕鞭炮", "貓怕煙火", "寵物年菜禁忌", "寵物寄養許可證"],
     publishedAt: "2026-12-12",
+    updatedAt: "2026-12-30",
     readingMinutes: 8,
   },
   {

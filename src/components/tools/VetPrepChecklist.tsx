@@ -16,18 +16,18 @@ const SYMPTOMS = [
 
 const CHECKLIST_MAP: Record<string, { bring: string[]; photos: string[]; questions: string[] }> = {
   vomit: {
-    bring: ["嘔吐物樣本（用夾鏈袋裝）", "嘔吐物照片", "近 2 天的食物內容"],
+    bring: ["嘔吐物樣本（有現成樣本且安全時）", "嘔吐物照片", "近 2 天的食物內容"],
     photos: ["嘔吐物的顏色和內容物", "嘔吐時的姿勢（如有影片更好）"],
     questions: ["嘔吐頻率？什麼時候開始？", "嘔吐物顏色？有血嗎？", "最近有換食物嗎？", "有可能誤食異物嗎？"],
   },
   diarrhea: {
-    bring: ["新鮮糞便樣本（2 小時內）", "糞便照片"],
+    bring: ["新鮮糞便樣本（有現成樣本且安全時）", "糞便照片"],
     photos: ["糞便的顏色、形狀、是否有血或黏液"],
     questions: ["腹瀉幾天了？每天幾次？", "便便顏色和形狀？", "最近有換食物嗎？", "有吃到垃圾或不該吃的嗎？"],
   },
   no_eat: {
     bring: ["目前吃的飼料品牌名稱", "平時的食量記錄"],
-    photos: ["看看有沒有口腔紅腫（張嘴照片）"],
+    photos: ["自然張嘴時觀察有沒有口腔紅腫（不要強迫張嘴）"],
     questions: ["完全不吃還是挑食？持續多久？", "喝水正常嗎？", "有嘔吐或腹瀉嗎？", "嘴巴有異味嗎？"],
   },
   lethargy: {
@@ -37,7 +37,7 @@ const CHECKLIST_MAP: Record<string, { bring: string[]; photos: string[]; questio
   },
   limp: {
     bring: ["無需特別帶東西"],
-    photos: ["走路的影片（最重要！）", "疑似受傷部位的照片"],
+    photos: ["已有的走路影片", "疑似受傷部位的照片"],
     questions: ["什麼時候開始跛的？", "有從高處跳下嗎？", "哪隻腳？前還是後？", "觸摸時會痛嗎？"],
   },
   skin: {
@@ -56,13 +56,13 @@ const CHECKLIST_MAP: Record<string, { bring: string[]; photos: string[]; questio
     questions: ["有異味嗎？", "會甩頭嗎？多頻繁？", "分泌物顏色？", "之前有耳朵問題嗎？"],
   },
   cough: {
-    bring: ["咳嗽影片（最重要！）"],
-    photos: ["不需要照片，影片更重要"],
+    bring: ["已有的咳嗽影片"],
+    photos: ["如已有咳嗽影片可提供"],
     questions: ["什麼時候咳？（清晨、運動後、喝水後）", "乾咳還是濕咳？", "咳多久了？", "有接觸其他狗嗎？（犬舍咳）"],
   },
   pee: {
-    bring: ["尿液樣本（如可以收集）", "排尿影片"],
-    photos: ["尿液顏色（用白色衛生紙吸）"],
+    bring: ["尿液樣本（已有且不延誤就醫時）", "排尿影片"],
+    photos: ["已有的尿液顏色觀察紀錄"],
     questions: ["尿量變多還是變少？", "排尿時有哀叫嗎？", "尿液顏色？有血嗎？", "喝水量有變化嗎？"],
   },
   checkup: {
@@ -102,10 +102,11 @@ export function VetPrepChecklist() {
 
       {showResult && selected.length > 0 && (
         <div className="space-y-4">
-          <ResultCard title="📋 帶去醫院的東西" accentColor="brand">
+          <p className="text-sm font-semibold text-ink-700">下列物品、照片、影片與樣本皆為選帶資料，只在安全且不延誤就醫時準備。緊急狀況可直接就醫，不需要完成任何清單。</p>
+          <ResultCard title="📋 可選帶的物品" accentColor="brand">
             <ul className="space-y-2">{mergedBring.map((b, i) => (<li key={i} className="flex items-start gap-2 text-sm text-ink-700"><input type="checkbox" className="mt-1 accent-brand-500" /><span>{b}</span></li>))}</ul>
           </ResultCard>
-          <ResultCard title="📸 需要拍的照片/影片" accentColor="accent">
+          <ResultCard title="📸 可選照片/影片" accentColor="accent">
             <ul className="space-y-2">{mergedPhotos.map((p, i) => (<li key={i} className="flex items-start gap-2 text-sm text-ink-700"><input type="checkbox" className="mt-1 accent-brand-500" /><span>{p}</span></li>))}</ul>
           </ResultCard>
           <ResultCard title="❓ 要問醫生的問題" accentColor="brand">

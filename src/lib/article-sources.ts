@@ -737,7 +737,22 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
   ],
   "pet-registration-microchip-guide": [
     {
-      title: "動物保護法（第 19、20、29、31 條）",
+      title: "動物保護法第 14 條（收容及認養程序）",
+      publisher: "全國法規資料庫",
+      url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0060027&flno=14",
+    },
+    {
+      title: "遺失啟事",
+      publisher: "農業部寵物登記管理資訊網",
+      url: "https://www.pet.gov.tw/Web/O203.aspx",
+    },
+    {
+      title: "尋獲啟事",
+      publisher: "農業部寵物登記管理資訊網",
+      url: "https://www.pet.gov.tw/Web/O204.aspx",
+    },
+    {
+      title: "動物保護法（第 14、19、20、29、31 條）",
       publisher: "全國法規資料庫",
       url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0060027",
     },
@@ -775,6 +790,26 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
     },
   ],
   "lunar-new-year-pet-care": [
+    {
+      title: "寵物登記管理辦法第 7 條（遺失申報）",
+      publisher: "全國法規資料庫",
+      url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0060029&flno=7",
+    },
+    {
+      title: "寵物遺失申報",
+      publisher: "農業部寵物登記管理資訊網",
+      url: "https://www.pet.gov.tw/Web/O205.aspx",
+    },
+    {
+      title: "尋獲啟事",
+      publisher: "農業部寵物登記管理資訊網",
+      url: "https://www.pet.gov.tw/Web/O204.aspx",
+    },
+    {
+      title: "領回註銷",
+      publisher: "農業部寵物登記管理資訊網",
+      url: "https://www.pet.gov.tw/Web/O206.aspx",
+    },
     {
       title: "政院核定 116 年辦公日曆表 3 天以上連假 9 個",
       publisher: "馬祖日報（連江縣政府）",
