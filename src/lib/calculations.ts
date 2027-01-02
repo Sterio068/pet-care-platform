@@ -1,5 +1,12 @@
 import type { PetType, DogSize, LifeStage, ActivityLevel } from "@/types";
 
+/** Age inputs accept only whole, non-negative decimal digits within the field range. */
+export function parsePetAgeField(value: string, max: 30 | 11): number | null {
+  if (value === "" || /[^0-9]/.test(value)) return null;
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n <= max ? n : null;
+}
+
 /**
  * 計算寵物相當於人類的年齡
  * 狗：依體型大小差異（參考 AVMA / AAHA 指引）
